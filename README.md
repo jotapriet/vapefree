@@ -2,22 +2,23 @@
 
 Producción: https://vapefree-opal.vercel.app
 
-Despliegue en Vercel: `pnpm dlx vercel@latest deploy --prod`. El archivo `vercel.json` ejecuta `node build.mjs` para copiar únicamente los recursos de la aplicación a `dist/`. No se necesita servidor Node en producción.
+Despliegue en Vercel: `pnpm dlx vercel@latest deploy --prod`. El archivo `vercel.json` ejecuta `node build.mjs` para compilar la aplicación a `dist/`. No se necesita servidor Node en producción.
 
-Aplicación en español, 100 % client-side y sin dependencias. HTML, CSS y JavaScript modular, con servidor local de Node para servir los archivos.
+Aplicación en español con uso sin cuenta y sincronización opcional con Supabase. HTML, CSS y JavaScript modular; SDK oficial de Supabase y esbuild para compilar.
 
 ## Ejecutar
 
-Necesitas Node.js 20 o posterior. Desde esta carpeta:
+Necesitas Node.js 22 o posterior y pnpm. Desde esta carpeta:
 
 ```sh
-node server.mjs
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Abre http://localhost:5173. No necesitas instalar paquetes. También puedes usar `npm run dev` si tienes npm.
+Abre http://127.0.0.1:5173. Para preparar los archivos de producción: `pnpm build`. La app sigue siendo utilizable sin Supabase configurado.
 
 ```sh
-node --test tests.mjs
+pnpm test
 ```
 
 ## Incluye
@@ -29,9 +30,13 @@ node --test tests.mjs
 - Exportación e importación validada de JSON, reinicio confirmado y modo oscuro.
 - Manifest y service worker para uso sin conexión después de la primera carga. La instalación depende del navegador y requiere HTTPS o localhost.
 
+## Cuenta y sincronización opcionales
+
+Consulta [SUPABASE.md](SUPABASE.md) para crear el esquema, activar Google, configurar los dominios de retorno y definir las variables públicas. El acceso es opcional: iniciar sesión no sube el progreso de invitado hasta que el usuario elige vincularlo. Hay guardado local pendiente sin conexión, detección de conflictos entre dispositivos y borrado del progreso de la nube. El plan previsto es Supabase Free.
+
 ## Datos y estimaciones
 
-Los datos se guardan en `localStorage` con la clave `vapefree`. Borrar los datos del navegador elimina el progreso: exporta un respaldo desde Configuración. La importación sustituye los datos actuales con confirmación. No hay backend, analítica ni cuentas. Google Fonts es opcional; el diseño utiliza fuentes del sistema si no hay conexión.
+Los datos se guardan en `localStorage` con la clave `vapefree`. Borrar los datos del navegador elimina el progreso: exporta un respaldo desde Configuración. La importación sustituye los datos actuales con confirmación. No hay analítica. Sin cuenta no se envía el progreso a Supabase. La cuenta opcional añade autenticación con Google, base de datos privada por usuario y una copia local separada para cada cuenta. Google Fonts es opcional; el diseño utiliza fuentes del sistema si no hay conexión.
 
 El panel muestra estadísticas del intento actual; la meta y los logros de ahorro usan el total acumulado. Las recaídas guardan una instantánea del intento. Cambiar el consumo recalcula el intento actual, sin alterar intentos cerrados. Las fechas futuras producen cero consumo evitado hasta el comienzo.
 
@@ -53,4 +58,4 @@ Los respaldos JSON incluyen diario, desencadenantes, plan, preferencias SOS y re
 
 ## Estructura
 
-`app.js`: interfaz y eventos; `model.js`: validación, cálculos y contenido; `style.css`: diseño adaptable; `sw.js`: caché local; `tests.mjs`: comprobaciones del modelo.
+`app.js`: interfaz y eventos; `app-cloud.js`, `cloud-client.js`, `cloud-sync.js`, `cloud-ui.js`: cuenta y sincronización; `supabase/migrations/`: esquema y acceso; `model.js`: validación, cálculos y contenido; `style.css`: diseño adaptable; `sw.js`: caché local; `tests.mjs`: comprobaciones del modelo.

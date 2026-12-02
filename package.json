@@ -1,1 +1,20 @@
-{"name":"vapefree","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node server.mjs","start":"node server.mjs","test":"node --test tests.mjs"}}
+{
+  "name": "vapefree",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests.mjs tests-cloud.mjs tests-security.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "esbuild": "^0.28.2"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

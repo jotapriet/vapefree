@@ -2,6 +2,7 @@ dist/
 .vercel/
 node_modules/
 .env*
+!.env.example
 
 # Credenciales, archivos locales y respaldos de progreso
 *.pem
